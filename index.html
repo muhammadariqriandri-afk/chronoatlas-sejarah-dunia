@@ -251,6 +251,65 @@ window.CHRONO_DATA = {
 
 </script>
   <script>
+
+// Enrich all 12 Figures, 18 Events, and 10 Civilizations with deep encyclopedic fields for pop-up modals
+(function () {
+  const D = window.CHRONO_DATA;
+  const figExtra = {
+    'fg-hammurabi': { field: 'Hukum & Pemerintahan', bio: 'Raja keenam Dinasti Amorit Babilonia yang berhasil menyatukan Mesopotamia Selatan dan membangun negara terpusat dengan sistem administrasi tertib.', works: ['Kode Hukum Hammurabi (282 pasal)', 'Reformasi pajak & irigasi Efrat'], impact: 'Menjadi fondasi tradisi hukum tertulis, peradilan formal, dan konsep tanggung jawab sipil.' },
+    'fg-cleopatra': { field: 'Diplomasi & Politik', bio: 'Firaun terakhir Dinasti Ptolemaik Mesir yang dikenal cerdas, menguasai banyak bahasa (termasuk bahasa Mesir kuno), serta cakap dalam diplomasi dengan Roma.', works: ['Aliansi strategis dengan Julius Caesar & Mark Antony', 'Stabilisasi ekonomi & perdagangan Mesir'], impact: 'Menjaga kedaulatan Mesir selama dua dekade di tengah tekanan ekspansi Kekaisaran Romawi.' },
+    'fg-alexander': { field: 'Militer & Strategi', bio: 'Raja Makedonia yang dididik langsung oleh Aristoteles. Dalam waktu singkat ia menaklukkan Kekaisaran Persia dan membangun wilayah kekuasaan dari Yunani hingga barat laut India.', works: ['Penaklukan Kekaisaran Akhemeniyah', 'Pendirian kota-kota Alexandria'], impact: 'Menyebarkan perpaduan budaya Yunani, Persia, Mesir, dan India yang disebut peradaban Helenistik.' },
+    'fg-confucius': { field: 'Filsafat & Etika', bio: 'Filsuf dan pendidik Tiongkok dari periode Musim Semi dan Gugur yang menekankan harmoni sosial, bakti kepada orang tua, kejujuran, serta kepemimpinan bermoral.', works: ['Ajaran Lunyu (Analek)', 'Sistem etika & tata krama pemerintahan'], impact: 'Membentuk sistem ujian pegawai negeri, pendidikan, dan nilai budaya Asia Timur selama lebih dari dua milenium.' },
+    'fg-ibnsina': { field: 'Kedokteran & Filsafat', bio: 'Ilmuwan, dokter, dan filsuf Persia terkemuka dari Zaman Keemasan Islam yang menulis ratusan karya dalam bidang medis, logika, fisika, dan astronomi.', works: ['Al-Qanun fi al-Tibb (Kanon Kedokteran)', 'Kitab al-Syifa (Buku Penyembuhan)'], impact: 'Buku kedokterannya menjadi kurikulum wajib di universitas-universitas Eropa dan dunia Islam hingga abad ke-17.' },
+    'fg-gajahmada': { field: 'Kenegaraan & Militer', bio: 'Mahapatih Kerajaan Majapahit pada masa Ratu Tribhuwana Tunggadewi dan Raja Hayam Wuruk yang memiliki visi menyatukan seluruh kepulauan Nusantara.', works: ['Sumpah Palapa (1336 M)', 'Kodifikasi hukum Kutaramanawa'], impact: 'Mendorong persatuan maritim Nusantara yang menginspirasi wawasan kebangsaan Indonesia modern.' },
+    'fg-davinci': { field: 'Seni, Sains & Rekayasa', bio: 'Polymath Italia era Renaisans yang memadukan seni lukis, observasi anatomi manusia, optik, geologi, dan rancangan mesin-mesin futuristik.', works: ['Lukisan Mona Lisa & Perjamuan Terakhir', 'Buku catatan anatomi & sketsa mesin terbang'], impact: 'Menjadi simbol kebangkitan humanisme, rasa ingin tahu ilmiah, dan kreativitas lintas disiplin.' },
+    'fg-newton': { field: 'Fisika & Matematika', bio: 'Ilmuwan Inggris yang menjadi tokoh sentral Revolusi Ilmiah abad ke-17 lewat perumusan hukum alam secara matematis dan eksperimental.', works: ['Philosophiae Naturalis Principia Mathematica', 'Tiga Hukum Gerak & Gravitasi Universal', 'Kalkulus & teori spektrum cahaya'], impact: 'Meletakkan dasar fisika klasik dan teknik rekayasa yang digunakan hingga era industri dan antariksa.' },
+    'fg-curie': { field: 'Fisika & Kimia', bio: 'Ilmuwan kelahiran Polandia yang meneliti di Prancis dan merintis studi radioaktivitas meskipun menghadapi keterbatasan akses akademik bagi perempuan pada masanya.', works: ['Penemuan unsur Polonium dan Radium', 'Pengembangan unit sinar-X bergerak pada PD I'], impact: 'Perempuan pertama peraih Nobel dan satu-satunya peraih Nobel di dua bidang sains berbeda (Fisika 1903 & Kimia 1911).' },
+    'fg-einstein': { field: 'Fisika Teoretis', bio: 'Fisikawan kelahiran Jerman yang mengubah cara manusia memahami ruang, waktu, gravitasi, dan energi melalui pemikiran teoretis revolusioner.', works: ['Teori Relativitas Khusus (E=mc²) & Umum', 'Penjelasan Efek Fotolistrik (Nobel Fisika 1921)'], impact: 'Melahirkan teknologi modern mulai dari GPS, panel surya, laser, hingga astrofisika lubang hitam.' },
+    'fg-soekarno': { field: 'Politik & Dekolonisasi', bio: 'Proklamator kemerdekaan sekaligus Presiden pertama Republik Indonesia yang dikenal sebagai orator ulung dan penggagas solidaritas bangsa-bangsa Asia-Afrika.', works: ['Proklamasi Kemerdekaan RI (17 Agustus 1945)', 'Perumusan Pancasila & Konferensi Asia-Afrika 1955'], impact: 'Menginspirasi gerakan dekolonisasi global dan lahirnya Gerakan Non-Blok.' },
+    'fg-mandela': { field: 'HAM & Rekonsiliasi', bio: 'Pemimpin perjuangan anti-apartheid di Afrika Selatan yang dipenjara selama 27 tahun sebelum akhirnya menjadi presiden kulit hitam pertama negara tersebut.', works: ['Penghapusan sistem apartheid secara damai', 'Komisi Kebenaran dan Rekonsiliasi Afrika Selatan'], impact: 'Menjadi ikon global perdamaian, hak asasi manusia, dan pengampunan dalam transisi demokrasi.' }
+  };
+  D.FIGURES.forEach(f => Object.assign(f, figExtra[f.id] || {}));
+
+  const evExtra = {
+    'ev-egypt': { cause: 'Kebutuhan pengelolaan banjir tahunan Sungai Nil secara terkoordinasi untuk pertanian.', chrono: '3100 SM Narmer menyatukan dua kerajaan → 2600 SM era Piramida Giza → 1500 SM puncak Kerajaan Baru.' },
+    'ev-mesopotamia': { cause: 'Meluasnya kota-kota perdagangan yang menuntut aturan hukum seragam dan tertulis.', chrono: '1792 SM Hammurabi naik takhta → 1750 SM prasasti hukum didirikan di Babilonia.' },
+    'ev-greece': { cause: 'Ketidakpuasan warga terhadap kekuasaan tirani bangsawan di Athena.', chrono: '508 SM reformasi Cleisthenes → 450 SM masa keemasan Pericles & filsafat klasik.' },
+    'ev-han': { cause: 'Keinginan memperluas perdagangan sutra dan diplomasi ke Asia Tengah.', chrono: '202 SM Dinasti Han berdiri → 138 SM ekspedisi Zhang Qian membuka Jalur Sutra.' },
+    'ev-rome': { cause: 'Krisis berkepanjangan dan perang saudara di akhir Republik Romawi.', chrono: '44 SM kematian Julius Caesar → 27 SM Augustus menjadi kaisar → Pax Romana 200 tahun.' },
+    'ev-maya': { cause: 'Pertumbuhan pertanian jagung dan berkembangnya kota-kota negara mandiri.', chrono: '250 M awal periode Klasik → 600 M puncak Tikal & Palenque → 900 M penurunan kota dataran rendah.' },
+    'ev-sriwijaya': { cause: 'Letak strategis di Selat Malaka yang menghubungkan India dan Tiongkok.', chrono: '671 M kunjungan biksu I-Tsing → abad 8–10 M puncak hegemoni maritim Nusantara.' },
+    'ev-abbasid': { cause: 'Dukungan kuat khalifah terhadap penerjemahan naskah sains klasik dan riset ilmiah.', chrono: '762 M pendirian Baghdad → 786–833 M kejayaan Baitul Hikmah di era Harun Ar-Rasyid & Al-Ma’mun.' },
+    'ev-borobudur': { cause: 'Kemakmuran agraris Mataram Kuno dan perkembangan tradisi Buddha Mahayana.', chrono: '±780 M pembangunan dimulai → ±825 M selesai pada masa Raja Samaratungga.' },
+    'ev-majapahit': { cause: 'Ambisi politik dan ekonomi menyatukan pelabuhan rempah Nusantara.', chrono: '1293 M Majapahit berdiri → 1336 M Sumpah Palapa → 1350–1389 M era emas Hayam Wuruk.' },
+    'ev-printing': { cause: 'Meningkatnya permintaan buku dan tingginya biaya penyalinan manual.', chrono: '1440 M prototipe huruf bergerak → 1455 M Alkitab Gutenberg dicetak massal.' },
+    'ev-renaissance': { cause: 'Kemakmuran kota dagang Italia dan masuknya naskah klasik Yunani-Romawi.', chrono: '1400-an Florence bangkit → 1500-an puncak karya Leonardo, Michelangelo, & Rafael.' },
+    'ev-industrial': { cause: 'Ketersediaan batu bara, modal dagang, dan kebutuhan produksi tekstil massal.', chrono: '1769 M paten mesin uap James Watt → 1830 M kereta penumpang umum pertama.' },
+    'ev-us-indep': { cause: 'Konflik pajak tanpa perwakilan politik dan pengaruh filsafat Pencerahan.', chrono: '1775 M awal perang → 4 Juli 1776 Deklarasi Kemerdekaan → 1787 M Konstitusi AS.' },
+    'ev-indonesia': { cause: 'Perjuangan panjang pergerakan nasional dan kekosongan kekuasaan usai PD II.', chrono: '16 Agt 1945 peristiwa Rengasdengklok → 17 Agt 1945 pembacaan Proklamasi di Jakarta.' },
+    'ev-un': { cause: 'Tragedi kemanusiaan Perang Dunia II yang mendorong kebutuhan perdamaian global.', chrono: 'Juni 1945 Piagam PBB ditandatangani → Oktober 1945 PBB resmi berdiri → 1948 DUHAM.' },
+    'ev-moon': { cause: 'Persaingan teknologi antariksa abad ke-20 dan ambisi eksplorasi manusia.', chrono: '16 Juli 1969 peluncuran Saturn V → 20 Juli 1969 Armstrong melangkah di Bulan.' },
+    'ev-web': { cause: 'Kebutuhan ilmuwan CERN berbagi dokumen riset lintas komputer dengan cepat.', chrono: '1989 proposal Berners-Lee → 1991 World Wide Web dibuka gratis untuk publik.' }
+  };
+  D.EVENTS.forEach(e => Object.assign(e, evExtra[e.id] || {}));
+
+  const civExtra = {
+    'civ-egypt': { center: 'Memphis & Thebes (Lembah Nil, Mesir)', traits: 'Teokrasi firaun, agraris berbasis banjir Nil, arsitektur batu abadi.', decline: 'Serangan bangsa asing (Asyur, Persia, Yunani) dan aneksasi Kekaisaran Romawi tahun 30 SM.' },
+    'civ-meso': { center: 'Ur, Uruk & Babilonia (Irak modern)', traits: 'Negara-kota dagang, ziggurat, hukum tertulis, astronomi awal.', decline: 'Konflik antar-kota, salinisasi lahan pertanian, dan penaklukan Persia tahun 539 SM.' },
+    'civ-greece': { center: 'Athena, Sparta & Corinth (Yunani)', traits: 'Polis mandiri, debat filsafat terbuka, maritim Mediterania.', decline: 'Perang Peloponnesos antar-polis yang melemahkan Yunani sebelum dikuasai Makedonia & Roma.' },
+    'civ-rome': { center: 'Roma (Italia) & seluruh Mediterania', traits: 'Hukum kodifikasi, teknik sipil beton & jalan, militer terorganisasi.', decline: 'Krisis ekonomi, inflasi, instabilitas politik internal, dan migrasi suku bangsa Eropa.' },
+    'civ-han': { center: 'Chang’an & Luoyang (Tiongkok)', traits: 'Birokrasi meritokrasi Konfusianisme, perdagangan Jalur Sutra, inovasi kertas.', decline: 'Korupsi istana, bencana alam, dan Pemberontakan Serban Kuning (184 M).' },
+    'civ-maya': { center: 'Tikal, Palenque & Chichén Itzá (Mesoamerika)', traits: 'Kota batu hutan hujan, astronomi presisi, angka nol.', decline: 'Kekeringan panjang, tekanan populasi, dan persaingan antar-kota (abad ke-9 M).' },
+    'civ-abbasid': { center: 'Baghdad (Irak modern)', traits: 'Kosmopolitan, pusat penerjemahan sains, jaringan niaga lintas benua.', decline: 'Fragmentasi wilayah kekuasaan dan serbuan pasukan Mongol ke Baghdad tahun 1258 M.' },
+    'civ-majapahit': { center: 'Trowulan, Jawa Timur (Indonesia)', traits: 'Kerajaan maritim & agraris Nusantara, toleransi keagamaan, sastra maju.', decline: 'Perang saudara (Perang Paregreg) serta bangkitnya kesultanan dagang pesisir.' },
+    'civ-renaissance': { center: 'Florence, Venesia & Roma (Italia)', traits: 'Patronase seni, humanisme, kebangkitan riset anatomi & sains.', decline: 'Pergeseran jalur dagang ke Atlantik dan konflik politik di Semenanjung Italia.' },
+    'civ-industrial': { center: 'Manchester & London (Inggris)', traits: 'Energi uap & batu bara, pabrik mekanis, kereta api & urbanisasi.', decline: 'Berevolusi menjadi Revolusi Industri Kedua (listrik, baja, dan era informasi modern).' }
+  };
+  D.CIVILIZATIONS.forEach(c => Object.assign(c, civExtra[c.id] || {}));
+})();
+
+</script>
+<script>
 (function () {
   const { SUPABASE_URL, SUPABASE_ANON_KEY, ERAS, REGIONS, EVENTS, CIVILIZATIONS, FIGURES, QUIZ } = window.CHRONO_DATA;
   let sb = null, chartInst = null, mapReady = false;
@@ -431,6 +490,242 @@ window.CHRONO_DATA = {
   ['closeDrawerBtn', 'closeDrawerFooterBtn'].forEach(id => document.getElementById(id).onclick = () => { const d = document.getElementById('bookmarkDrawer'); d.classList.add('hidden'); d.classList.remove('flex'); });
   document.getElementById('clearBookmarksBtn').onclick = () => { state.bookmarks = []; dbClear(); saveLocal(); renderTimeline(); renderFigures(); toast('Arsip dihapus'); };
   renderFilters(); renderTimeline(); renderFigures(); updateBmUI(); if (window.lucide) lucide.createIcons(); initSupabase();
+})();
+
+</script>
+<script>
+
+(function () {
+  const { EVENTS, CIVILIZATIONS, FIGURES } = window.CHRONO_DATA;
+  const getModal = () => document.getElementById('detailModal');
+  const getModalContent = () => document.getElementById('modalContent');
+  const closeDetailModal = () => {
+    const m = getModal();
+    if (!m) return;
+    m.classList.add('hidden');
+    m.classList.remove('flex');
+  };
+  const showModalHtml = (html) => {
+    getModalContent().innerHTML = html;
+    const m = getModal();
+    m.classList.remove('hidden');
+    m.classList.add('flex');
+    if (window.lucide) lucide.createIcons();
+  };
+
+  function getSavedList() {
+    try { return JSON.parse(localStorage.getItem('chronoatlas_bookmarks') || '[]'); } catch (e) { return []; }
+  }
+  function isItemSaved(id) {
+    return getSavedList().some(x => x.id === id);
+  }
+  async function toggleSaveFromModal(item, rerenderFn) {
+    const SB_URL = window.CHRONO_DATA.SUPABASE_URL;
+    const SB_KEY = window.CHRONO_DATA.SUPABASE_ANON_KEY;
+    let list = getSavedList();
+    const exists = list.some(x => x.id === item.id);
+    if (exists) {
+      list = list.filter(x => x.id !== item.id);
+      if (window.supabase) {
+        try { await window.supabase.createClient(SB_URL, SB_KEY).from('chronoatlas_bookmarks').delete().eq('item_id', item.id); } catch (e) {}
+      }
+    } else {
+      list.unshift(item);
+      if (window.supabase) {
+        try { await window.supabase.createClient(SB_URL, SB_KEY).from('chronoatlas_bookmarks').upsert({ item_id: item.id, item_type: item.type, title: item.title, subtitle: item.subtitle || '' }, { onConflict: 'item_id' }); } catch (e) {}
+      }
+    }
+    try { localStorage.setItem('chronoatlas_bookmarks', JSON.stringify(list)); } catch (e) {}
+    const cnt = document.getElementById('bookmarkCount');
+    if (cnt) cnt.textContent = list.length;
+    // Sync toast + drawer if open
+    const t = document.getElementById('toast');
+    if (t) {
+      t.textContent = exists ? 'Dihapus dari Arsip Tersimpan' : 'Disimpan ke Arsip (Supabase)!';
+      t.classList.remove('hidden');
+      clearTimeout(window.__tt);
+      window.__tt = setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+    rerenderFn();
+  }
+
+  window.openFigureDetailModal = function (fg) {
+    if (!fg) return;
+    const saved = isItemSaved(fg.id);
+    const works = (fg.works || [fg.legacy]).map(w => '<li class="text-xs leading-relaxed">• ' + w + '</li>').join('');
+    showModalHtml(
+      '<div class="flex items-center gap-3 mb-4 pr-8">' +
+        '<div class="w-14 h-14 rounded-2xl theme-accent-bg flex items-center justify-center font-serif font-bold text-2xl shrink-0">' + fg.name[0] + '</div>' +
+        '<div><h2 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">' + fg.name + '</h2><p class="text-xs font-medium theme-accent mt-0.5">' + fg.role + ' • ' + fg.years + '</p></div>' +
+      '</div>' +
+      '<div class="flex flex-wrap gap-2 mb-4">' +
+        '<span class="px-2.5 py-1 rounded-full text-xs font-semibold theme-accent-bg">' + fg.era + '</span>' +
+        '<span class="px-2.5 py-1 rounded-full text-xs border theme-muted" style="border-color:var(--border-subtle)">' + (fg.field || fg.role) + '</span>' +
+        '<span class="px-2.5 py-1 rounded-full text-xs border theme-muted" style="border-color:var(--border-subtle)">' + fg.region + '</span>' +
+      '</div>' +
+      '<div class="space-y-4">' +
+        '<div><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1">Biografi Lengkap</div><p class="text-sm leading-relaxed">' + (fg.bio || fg.legacy) + '</p></div>' +
+        '<div class="grid sm:grid-cols-2 gap-3">' +
+          '<div class="p-4 rounded-xl border" style="border-color:var(--border-subtle); background:var(--accent-soft);"><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1.5">Penemuan / Karya Utama</div><ul class="space-y-1">' + works + '</ul></div>' +
+          '<div class="p-4 rounded-xl border" style="border-color:var(--border-subtle);"><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1.5">Dampak Sejarah bagi Dunia</div><p class="text-xs leading-relaxed theme-muted">' + (fg.impact || fg.legacy) + '</p></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mt-6 pt-4 border-t flex flex-wrap justify-end gap-2" style="border-color:var(--border-subtle)">' +
+        '<button id="fgModalSave" class="px-4 py-2 rounded-xl text-xs font-semibold ' + (saved ? 'border theme-accent' : 'active-pill') + '" style="border-color:var(--border-subtle)">' + (saved ? 'Tersimpan di Arsip ✓' : 'Simpan ke Arsip') + '</button>' +
+      '</div>'
+    );
+    document.getElementById('fgModalSave').onclick = () => toggleSaveFromModal({ id: fg.id, type: 'Tokoh', title: fg.name, subtitle: fg.years }, () => window.openFigureDetailModal(fg));
+  };
+
+  window.openEventDetailModal = function (ev) {
+    if (!ev) return;
+    const saved = isItemSaved(ev.id);
+    const figs = (ev.figures || []).map(f => '<span class="px-2.5 py-1 rounded-lg text-xs border theme-card">' + f + '</span>').join('');
+    showModalHtml(
+      '<div class="flex flex-wrap gap-2 mb-3 pr-8">' +
+        '<span class="px-3 py-1 rounded-full text-xs font-bold theme-accent-bg">' + ev.year + '</span>' +
+        '<span class="px-3 py-1 rounded-full text-xs border theme-muted" style="border-color:var(--border-subtle)">' + ev.era + ' • ' + ev.region + '</span>' +
+      '</div>' +
+      '<h2 class="font-serif text-2xl sm:text-3xl font-bold pr-8">' + ev.title + '</h2>' +
+      '<div class="mt-4 space-y-4">' +
+        '<div><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1">Pengertian &amp; Penjelasan</div><p class="text-sm leading-relaxed">' + ev.details + '</p></div>' +
+        '<div class="grid sm:grid-cols-2 gap-3">' +
+          '<div class="p-4 rounded-xl border" style="border-color:var(--border-subtle)"><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1">Penyebab Terjadinya</div><p class="text-xs leading-relaxed theme-muted">' + (ev.cause || ev.summary) + '</p></div>' +
+          '<div class="p-4 rounded-xl border" style="border-color:var(--border-subtle); background:var(--accent-soft);"><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1">Kronologi Singkat</div><p class="text-xs leading-relaxed">' + (ev.chrono || ev.year + ' — ' + ev.title) + '</p></div>' +
+        '</div>' +
+        '<div class="grid sm:grid-cols-2 gap-3">' +
+          '<div class="p-4 rounded-xl theme-accent-bg"><div class="text-xs font-bold uppercase tracking-wider mb-1">Dampak Global</div><p class="text-xs leading-relaxed">' + ev.impact + '</p></div>' +
+          '<div class="p-4 rounded-xl border" style="border-color:var(--border-subtle)"><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1">Fakta Menarik</div><p class="text-xs leading-relaxed theme-muted">' + ev.fact + '</p></div>' +
+        '</div>' +
+        '<div><div class="text-xs font-bold uppercase tracking-wider theme-muted mb-2">Tokoh yang Terlibat</div><div class="flex flex-wrap gap-1.5">' + figs + '</div></div>' +
+      '</div>' +
+      '<div class="mt-6 pt-4 border-t flex flex-wrap justify-end gap-2" style="border-color:var(--border-subtle)">' +
+        '<button id="evModalSave" class="px-4 py-2 rounded-xl text-xs font-semibold border" style="border-color:var(--border-subtle)">' + (saved ? 'Tersimpan di Arsip ✓' : 'Simpan ke Arsip') + '</button>' +
+        '<button id="evModalCiv" class="px-4 py-2 rounded-xl text-xs font-semibold active-pill">Lihat Profil Peradaban</button>' +
+      '</div>'
+    );
+    document.getElementById('evModalSave').onclick = () => toggleSaveFromModal({ id: ev.id, type: 'Peristiwa', title: ev.title, subtitle: ev.year }, () => window.openEventDetailModal(ev));
+    document.getElementById('evModalCiv').onclick = () => {
+      const civ = CIVILIZATIONS.find(c => c.id === ev.civId);
+      if (civ) window.openCivDetailModal(civ);
+    };
+  };
+
+  window.openCivDetailModal = function (c) {
+    if (!c) return;
+    const saved = isItemSaved(c.id);
+    showModalHtml(
+      '<div class="flex flex-wrap gap-2 mb-3 pr-8">' +
+        '<span class="px-3 py-1 rounded-full text-xs font-bold theme-accent-bg">' + c.period + '</span>' +
+        '<span class="px-3 py-1 rounded-full text-xs border theme-muted" style="border-color:var(--border-subtle)">' + c.region + '</span>' +
+      '</div>' +
+      '<h2 class="font-serif text-2xl sm:text-3xl font-bold pr-8">' + c.name + '</h2>' +
+      '<p class="text-xs font-semibold theme-accent mt-1">Perkiraan Durasi: ±' + c.duration.toLocaleString('id-ID') + ' tahun • Pusat: ' + (c.center || c.region) + '</p>' +
+      '<div class="mt-4 space-y-4">' +
+        '<div><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1">Pengertian &amp; Gambaran Umum</div><p class="text-sm leading-relaxed">' + c.desc + '</p></div>' +
+        '<div class="grid sm:grid-cols-2 gap-3">' +
+          '<div class="p-4 rounded-xl theme-accent-bg"><div class="text-xs font-bold uppercase tracking-wider mb-1">Pencapaian &amp; Warisan Utama</div><p class="text-xs leading-relaxed">' + c.legacy + '</p></div>' +
+          '<div class="p-4 rounded-xl border" style="border-color:var(--border-subtle)"><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1">Karakteristik Era Kejayaan</div><p class="text-xs leading-relaxed theme-muted">' + (c.traits || c.desc) + '</p></div>' +
+        '</div>' +
+        '<div class="p-4 rounded-xl border" style="border-color:var(--border-subtle)"><div class="text-xs font-bold uppercase tracking-wider theme-accent mb-1">Penyebab Keruntuhan / Transisi</div><p class="text-xs leading-relaxed theme-muted">' + (c.decline || '-') + '</p></div>' +
+      '</div>' +
+      '<div class="mt-6 pt-4 border-t flex flex-wrap justify-end gap-2" style="border-color:var(--border-subtle)">' +
+        '<button id="civModalSave" class="px-4 py-2 rounded-xl text-xs font-semibold border" style="border-color:var(--border-subtle)">' + (saved ? 'Tersimpan di Arsip ✓' : 'Simpan ke Arsip') + '</button>' +
+        '<button id="civModalEvent" class="px-4 py-2 rounded-xl text-xs font-semibold active-pill">Buka Peristiwa Terkait</button>' +
+      '</div>'
+    );
+    document.getElementById('civModalSave').onclick = () => toggleSaveFromModal({ id: c.id, type: 'Peradaban', title: c.name, subtitle: c.period }, () => window.openCivDetailModal(c));
+    document.getElementById('civModalEvent').onclick = () => {
+      const ev = EVENTS.find(e => e.id === c.eventId);
+      if (ev) window.openEventDetailModal(ev);
+    };
+  };
+
+  // Close modal on backdrop click & Escape key
+  const modalEl = getModal();
+  if (modalEl) {
+    modalEl.addEventListener('click', (e) => { if (e.target === modalEl) closeDetailModal(); });
+  }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDetailModal(); });
+
+  // Event Delegation so every card, bookmark item, map chip, and chart bar opens rich detail modal
+  document.addEventListener('click', (e) => {
+    // 1. Figure card click (ignoring bookmark button)
+    const figBtn = e.target.closest('.fb-b');
+    if (figBtn) return;
+    const figCard = e.target.closest('#figuresGrid article');
+    if (figCard) {
+      const bm = figCard.querySelector('.fb-b');
+      const id = bm ? bm.dataset.id : null;
+      const fg = FIGURES.find(x => x.id === id);
+      if (fg) window.openFigureDetailModal(fg);
+      return;
+    }
+
+    // 2. Event card click (override with richer modal)
+    const evBm = e.target.closest('.bm-b');
+    if (evBm) return;
+    const evCard = e.target.closest('#timelineGrid .ev-c');
+    if (evCard) {
+      e.stopPropagation();
+      const ev = EVENTS.find(x => x.id === evCard.dataset.id);
+      if (ev) window.openEventDetailModal(ev);
+      return;
+    }
+
+    // 3. Map quick chips -> also open civ profile button or double-check
+    const mapChip = e.target.closest('#mapQuickChips button[data-c]');
+    if (mapChip) {
+      const c = CIVILIZATIONS.find(x => x.id === mapChip.dataset.c);
+      if (c) window.openCivDetailModal(c);
+      return;
+    }
+
+    // 4. Bookmark drawer item click -> reopen its modal!
+    if (e.target.closest('.rm-bm')) return;
+    const drawerRow = e.target.closest('#drawerItems > div');
+    if (drawerRow) {
+      const rmBtn = drawerRow.querySelector('.rm-bm');
+      const itemId = rmBtn ? rmBtn.dataset.id : null;
+      if (!itemId) return;
+      const ev = EVENTS.find(x => x.id === itemId);
+      if (ev) { window.openEventDetailModal(ev); return; }
+      const fg = FIGURES.find(x => x.id === itemId);
+      if (fg) { window.openFigureDetailModal(fg); return; }
+      const civ = CIVILIZATIONS.find(x => x.id === itemId);
+      if (civ) { window.openCivDetailModal(civ); return; }
+    }
+
+    // 5. Chart.js click handler: open civilization detail modal when clicking any bar
+    if (e.target && e.target.id === 'civChart' && window.Chart) {
+      const chart = Chart.getChart(e.target);
+      if (chart) {
+        const pts = chart.getElementsAtEventForMode(e, 'nearest', { intersect: false }, true);
+        if (pts && pts.length) {
+          const idx = pts[0].index;
+          const civ = CIVILIZATIONS[idx];
+          if (civ) window.openCivDetailModal(civ);
+        }
+      }
+    }
+  }, true);
+
+  // Add subtle cursor-pointer hint to figure cards and drawer items via style
+  const styleTag = document.createElement('style');
+  styleTag.textContent = '#figuresGrid article, #drawerItems > div, #civChart { cursor: pointer; } #figuresGrid article:hover, #drawerItems > div:hover { border-color: #D4A853 !important; }';
+  document.head.appendChild(styleTag);
+
+  // Also ensure SVG map marker clicks open the Civ modal
+  const origObs = new MutationObserver(() => {
+    document.querySelectorAll('#mapContainer svg g g').forEach((node, idx) => {
+      if (!node.dataset.modalBound && CIVILIZATIONS[idx]) {
+        node.dataset.modalBound = '1';
+        node.addEventListener('click', () => window.openCivDetailModal(CIVILIZATIONS[idx]));
+      }
+    });
+  });
+  const mc = document.getElementById('mapContainer');
+  if (mc) origObs.observe(mc, { childList: true, subtree: true });
 })();
 
 </script>
