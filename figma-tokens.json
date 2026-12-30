@@ -1,0 +1,25 @@
+{
+  "name": "ChronoAtlas Design Tokens",
+  "version": "1.0.0",
+  "description": "Design tokens untuk website ChronoAtlas (Sejarah Dunia Interaktif), siap diimpor ke Figma menggunakan plugin Tokens Studio.",
+  "global": {
+    "colors": {
+      "obsidian": { "value": "#0D1117", "type": "color", "description": "Latar belakang utama mode gelap museum" },
+      "slatecard": { "value": "#161B22", "type": "color", "description": "Permukaan kartu mode gelap" },
+      "gold": { "value": "#D4A853", "type": "color", "description": "Aksen emas antik utama" },
+      "goldLight": { "value": "#E8C97A", "type": "color", "description": "Aksen emas hover" },
+      "parchment": { "value": "#F6F1E7", "type": "color", "description": "Latar belakang utama mode terang perkamen" },
+      "parchmentCard": { "value": "#FFFDF8", "type": "color", "description": "Permukaan kartu mode terang" },
+      "ink": { "value": "#1F242B", "type": "color", "description": "Teks utama mode terang" }
+    },
+    "fontFamilies": {
+      "heading": { "value": "Playfair Display", "type": "fontFamilies" },
+      "body": { "value": "Inter", "type": "fontFamilies" }
+    },
+    "borderRadius": {
+      "card": { "value": "16px", "type": "borderRadius" },
+      "button": { "value": "12px", "type": "borderRadius" },
+      "pill": { "value": "9999px", "type": "borderRadius" }
+    }
+  }
+}
