@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChronoAtlas — Ensiklopedia Sejarah Dunia Interaktif</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['"Playfair Display"', 'Georgia', 'serif'] }, colors: { obsidian: '#0D1117', slatecard: '#161B22', gold: '#D4A853', goldlight: '#E8C97A', parchment: '#F6F1E7' } } } };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen antialiased overflow-x-hidden">
+  <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent); border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <button id="logoBtn" class="flex items-center gap-2.5 text-left shrink-0">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center border theme-accent-bg" style="border-color: var(--border-subtle);"><i data-lucide="compass" class="w-5 h-5"></i></div>
+        <div><span class="font-serif font-bold text-lg block leading-none">ChronoAtlas</span><span class="text-[10px] uppercase tracking-[0.2em] theme-muted">Sejarah Dunia</span></div>
+      </button>
+      <nav class="hidden md:flex items-center gap-1 lg:gap-2 text-sm font-medium">
+        <button data-tab="linimasa" class="nav-btn px-3 py-5 active-nav">Linimasa</button>
+        <button data-tab="peta" class="nav-btn px-3 py-5 theme-muted hover:text-gold">Peta Dunia</button>
+        <button data-tab="tokoh" class="nav-btn px-3 py-5 theme-muted hover:text-gold">Tokoh Besar</button>
+        <button data-tab="statistik" class="nav-btn px-3 py-5 theme-muted hover:text-gold">Perbandingan</button>
+        <button data-tab="kuis" class="nav-btn px-3 py-5 theme-muted hover:text-gold">Kuis Sejarah</button>
+      </nav>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="bookmarkDrawerBtn" class="flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium border hover:border-gold" style="border-color: var(--border-subtle);"><i data-lucide="bookmark" class="w-4 h-4 theme-accent"></i><span class="hidden sm:inline">Tersimpan</span><span id="bookmarkCount" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-gold text-obsidian">0</span></button>
+        <button id="themeToggleBtn" aria-label="Ganti Tema" class="p-2 rounded-lg border hover:border-gold" style="border-color: var(--border-subtle);"><i id="themeIcon" data-lucide="sun" class="w-4 h-4 theme-accent"></i></button>
+        <button id="mobileMenuBtn" aria-label="Menu" class="md:hidden p-2 rounded-lg border" style="border-color: var(--border-subtle);"><i data-lucide="menu" class="w-4 h-4"></i></button>
+      </div>
+    </div>
+    <div id="mobileNav" class="hidden md:hidden border-t px-4 py-2 grid grid-cols-3 gap-1.5 text-xs font-medium" style="border-color: var(--border-subtle);">
+      <button data-tab="linimasa" class="mobile-nav-btn py-2 rounded-lg active-pill">Linimasa</button>
+      <button data-tab="peta" class="mobile-nav-btn py-2 rounded-lg theme-card">Peta</button>
+      <button data-tab="tokoh" class="mobile-nav-btn py-2 rounded-lg theme-card">Tokoh</button>
+      <button data-tab="statistik" class="mobile-nav-btn py-2 rounded-lg theme-card">Statistik</button>
+      <button data-tab="kuis" class="mobile-nav-btn py-2 rounded-lg theme-card col-span-2">Kuis Sejarah</button>
+    </div>
+  </header>
+  <section class="relative overflow-hidden border-b" style="border-color: var(--border-subtle); background: radial-gradient(ellipse at 78% 35%, rgba(212,168,83,0.3), rgba(13,17,23,0.96) 60%), linear-gradient(125deg, #0D1117 0%, #1C2331 55%, #2A2116 100%);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-gold/20 text-gold border border-gold/30 mb-4"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Ensiklopedia Sejarah Dunia • Supabase + Vercel</span></div>
+        <h1 class="font-serif text-3xl sm:text-5xl font-bold text-[#F6F1E7] leading-tight">Jejak Peradaban Manusia dari Masa Kuno ke Era Digital</h1>
+        <p class="mt-4 text-sm sm:text-base text-[#D1D5DB] leading-relaxed">Jelajahi 18 peristiwa penting lintas benua, peta interaktif peradaban besar, biografi tokoh penentu zaman, hingga kuis sejarah dengan penyimpanan permanen.</p>
+        <div class="mt-6 flex flex-col sm:flex-row gap-3 max-w-xl">
+          <div class="relative flex-1"><i data-lucide="search" class="w-4 h-4 text-[#9CA3AF] absolute left-3.5 top-1/2 -translate-y-1/2"></i><input id="globalSearch" type="text" placeholder="Cari peristiwa, tokoh, peradaban..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#161B22]/90 border border-gold/30 text-sm text-[#F6F1E7] placeholder-[#9CA3AF] focus:outline-none focus:border-gold" /></div>
+          <button id="startQuizCta" class="px-5 py-2.5 rounded-xl bg-gold hover:bg-goldlight text-obsidian font-semibold text-sm flex items-center justify-center gap-2 shrink-0"><i data-lucide="trophy" class="w-4 h-4"></i><span>Uji Wawasan</span></button>
+        </div>
+      </div>
+      <div class="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl">
+        <div class="rounded-xl bg-[#161B22]/80 border border-gold/20 px-4 py-3"><div class="font-serif text-2xl font-bold text-gold">18</div><div class="text-xs text-[#D1D5DB]">Peristiwa Kunci</div></div>
+        <div class="rounded-xl bg-[#161B22]/80 border border-gold/20 px-4 py-3"><div class="font-serif text-2xl font-bold text-gold">10</div><div class="text-xs text-[#D1D5DB]">Peradaban di Peta</div></div>
+        <div class="rounded-xl bg-[#161B22]/80 border border-gold/20 px-4 py-3"><div class="font-serif text-2xl font-bold text-gold">12</div><div class="text-xs text-[#D1D5DB]">Tokoh Dunia</div></div>
+        <div class="rounded-xl bg-[#161B22]/80 border border-gold/20 px-4 py-3"><div class="font-serif text-2xl font-bold text-gold">10</div><div class="text-xs text-[#D1D5DB]">Soal Kuis</div></div>
+      </div>
+    </div>
+  </section>
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <section id="tab-linimasa" class="tab-panel animate-fade">
+      <div class="theme-card rounded-2xl p-4 sm:p-5 mb-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-serif text-xl font-bold">Linimasa Peristiwa Dunia</h2><span id="timelineResultCount" class="text-xs theme-muted"></span></div>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1"><span class="text-xs font-semibold theme-muted shrink-0">Era:</span><div id="eraFilterGroup" class="flex items-center gap-1.5"></div></div>
+        <div class="flex items-center gap-2 overflow-x-auto pb-1"><span class="text-xs font-semibold theme-muted shrink-0">Wilayah:</span><div id="regionFilterGroup" class="flex items-center gap-1.5"></div></div>
+      </div>
+      <div id="timelineGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+    <section id="tab-peta" class="tab-panel hidden animate-fade">
+      <div class="mb-6"><h2 class="font-serif text-2xl sm:text-3xl font-bold">Peta Peradaban Dunia</h2><p class="text-sm theme-muted mt-1">Klik penanda bercahaya pada peta untuk menelusuri pusat peradaban besar.</p></div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 theme-card rounded-2xl p-4 overflow-hidden">
+          <div id="mapContainer" class="relative w-full h-[320px] sm:h-[420px] rounded-xl flex items-center justify-center" style="background: radial-gradient(circle at center, rgba(212,168,83,0.08), transparent 70%);"><div id="mapLoading" class="text-sm theme-muted">Memuat peta vektor dunia...</div></div>
+          <div id="mapQuickChips" class="mt-4 flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="civDetailCard" class="theme-card rounded-2xl p-5 flex flex-col justify-between"></div>
+      </div>
+    </section>
+    <section id="tab-tokoh" class="tab-panel hidden animate-fade">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div><h2 class="font-serif text-2xl sm:text-3xl font-bold">Tokoh Penentu Sejarah</h2><p class="text-sm theme-muted mt-1">Pemimpin, ilmuwan, seniman, dan pemikir yang membentuk peradaban.</p></div>
+        <div id="figureEraFilter" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div id="figuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+    <section id="tab-statistik" class="tab-panel hidden animate-fade">
+      <div class="mb-6"><h2 class="font-serif text-2xl sm:text-3xl font-bold">Perbandingan Peradaban &amp; Kekaisaran</h2><p class="text-sm theme-muted mt-1">Visualisasi perkiraan rentang waktu kejayaan berbagai peradaban besar.</p></div>
+      <div class="theme-card rounded-2xl p-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <h3 class="font-serif text-lg font-bold" id="chartTitle">Perkiraan Durasi Peradaban (Tahun)</h3>
+          <div class="inline-flex rounded-lg p-1 border" style="border-color: var(--border-subtle);">
+            <button id="chartModeDuration" class="px-3 py-1.5 rounded-md text-xs font-semibold active-pill">Durasi</button>
+            <button id="chartModeSpan" class="px-3 py-1.5 rounded-md text-xs font-semibold theme-muted">Awal vs Akhir</button>
+          </div>
+        </div>
+        <div class="relative h-80 w-full"><canvas id="civChart"></canvas></div>
+      </div>
+    </section>
+    <section id="tab-kuis" class="tab-panel hidden animate-fade">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-6"><h2 class="font-serif text-2xl sm:text-3xl font-bold">Kuis Sejarah Dunia</h2><p class="text-sm theme-muted mt-1">Jawab 10 pertanyaan dan simpan skormu permanen ke Supabase.</p></div>
+        <div id="quizContainer" class="theme-card rounded-2xl p-6 sm:p-8"></div>
+        <div class="theme-card rounded-2xl p-6 mt-6">
+          <div class="flex items-center justify-between gap-2 mb-4">
+            <div><h3 class="font-serif text-lg font-bold">Riwayat Skor Terbaru</h3><p class="text-xs theme-muted">Database Supabase (chronoatlas_quiz_scores)</p></div>
+            <span id="dbStatusBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold theme-accent-bg">Menghubungkan...</span>
+          </div>
+          <div id="quizHistoryList" class="space-y-2 text-xs theme-muted">Memuat riwayat skor...</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t mt-10 py-8" style="border-color: var(--border-subtle);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs theme-muted">
+      <div><span class="font-semibold" style="color: var(--text-primary);">ChronoAtlas</span> — Ensiklopedia Sejarah Dunia Interaktif</div>
+      <div>Terintegrasi Supabase • GitHub • Vercel • v0 • Figma Tokens</div>
+    </div>
+  </footer>
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="theme-card rounded-2xl max-w-2xl w-full max-h-[88vh] overflow-y-auto p-6 sm:p-7 relative">
+      <button id="closeModalBtn" class="absolute top-4 right-4 p-2 rounded-lg border hover:border-gold" style="border-color: var(--border-subtle);"><i data-lucide="x" class="w-4 h-4"></i></button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <div id="bookmarkDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/60 backdrop-blur-sm">
+    <div class="theme-card w-full max-w-md h-full flex flex-col border-l shadow-2xl" style="border-color: var(--border-subtle);">
+      <div class="p-5 border-b flex items-center justify-between" style="border-color: var(--border-subtle);">
+        <div><h3 class="font-serif text-lg font-bold">Arsip Tersimpan</h3><p class="text-xs theme-muted">Tersinkronisasi dengan Supabase</p></div>
+        <button id="closeDrawerBtn" class="p-2 rounded-lg border hover:border-gold" style="border-color: var(--border-subtle);"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <div id="drawerItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+      <div class="p-4 border-t flex items-center justify-between" style="border-color: var(--border-subtle);">
+        <button id="clearBookmarksBtn" class="text-xs font-medium text-red-400 hover:underline">Hapus Semua</button>
+        <button id="closeDrawerFooterBtn" class="px-4 py-2 rounded-lg text-xs font-semibold active-pill">Selesai</button>
+      </div>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-gold text-obsidian text-xs font-semibold shadow-lg"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
