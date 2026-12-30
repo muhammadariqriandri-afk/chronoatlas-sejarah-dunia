@@ -17,7 +17,45 @@
   <script>
     tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], serif: ['"Playfair Display"', 'Georgia', 'serif'] }, colors: { obsidian: '#0D1117', slatecard: '#161B22', gold: '#D4A853', goldlight: '#E8C97A', parchment: '#F6F1E7' } } } };
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+:root {
+  --bg-primary: #F6F1E7;
+  --bg-card: #FFFDF8;
+  --text-primary: #1F242B;
+  --text-muted: #5A626D;
+  --border-subtle: rgba(138, 109, 59, 0.22);
+  --accent: #9E7423;
+  --accent-soft: rgba(158, 116, 35, 0.12);
+}
+html.dark {
+  --bg-primary: #0D1117;
+  --bg-card: #161B22;
+  --text-primary: #F3EFE6;
+  --text-muted: #9BA3AF;
+  --border-subtle: rgba(212, 168, 83, 0.22);
+  --accent: #D4A853;
+  --accent-soft: rgba(212, 168, 83, 0.14);
+}
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: Inter, system-ui, sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+.theme-card { background-color: var(--bg-card); border: 1px solid var(--border-subtle); }
+.theme-muted { color: var(--text-muted); }
+.theme-accent { color: var(--accent); }
+.theme-accent-bg { background-color: var(--accent-soft); color: var(--accent); }
+.active-nav { color: var(--accent); border-bottom: 2px solid var(--accent); }
+.active-pill { background-color: var(--accent); color: #0D1117; border-color: var(--accent); }
+.line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.line-clamp-3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade { animation: fadeIn 0.35s ease forwards; }
+@keyframes pulseRing { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(2.2); opacity: 0; } }
+.map-pulse { transform-origin: center; transform-box: fill-box; animation: pulseRing 2.2s ease-out infinite; }
+
+</style>
 </head>
 <body class="min-h-screen antialiased overflow-x-hidden">
   <header class="sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent); border-color: var(--border-subtle);">
@@ -145,7 +183,256 @@
     </div>
   </div>
   <div id="toast" class="fixed bottom-5 right-5 z-[60] hidden px-4 py-2.5 rounded-xl bg-gold text-obsidian text-xs font-semibold shadow-lg"></div>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script>
+window.CHRONO_DATA = {
+  SUPABASE_URL: 'https://zadvhrrlncyrhmemousf.supabase.co',
+  SUPABASE_ANON_KEY: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InphZHZocnJsbmN5cmhtZW1vdXNmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NDkyNDUsImV4cCI6MjExNDEyNTI0NX0.57jFd8IBUHf5HJxL7lW_5ytCwPZOcoHZS0Iz76Tdtbc',
+  ERAS: ['Semua','Kuno','Klasik','Pertengahan','Renaisans','Modern','Kontemporer'],
+  REGIONS: ['Semua','Asia & Nusantara','Timur Tengah & Afrika','Eropa','Amerika'],
+  EVENTS: [
+    { id:'ev-egypt', year:'3100 SM', title:'Penyatuan Mesir Kuno', era:'Kuno', region:'Timur Tengah & Afrika', summary:'Firaun Narmer menyatukan Mesir Hulu dan Hilir di Lembah Sungai Nil.', details:'Menandai awal Dinasti Awal Mesir Kuno dengan sistem irigasi, hieroglif, dan Piramida Giza.', figures:['Narmer','Imhotep','Khufu'], impact:'Teknik arsitektur, kalender 365 hari, dan birokrasi awal.', fact:'Piramida Agung Giza menjadi bangunan tertinggi selama 3.800 tahun.', civId:'civ-egypt' },
+    { id:'ev-mesopotamia', year:'1750 SM', title:'Kode Hukum Hammurabi', era:'Kuno', region:'Timur Tengah & Afrika', summary:'Raja Babilonia Hammurabi menyusun kumpulan hukum tertulis tertua.', details:'Diukir pada batu basal hitam, memuat 282 aturan perdagangan, keluarga, dan pidana.', figures:['Hammurabi'], impact:'Tonggak awal konsep hukum tertulis dan peradilan formal.', fact:'Prasasti aslinya setinggi 2,25 meter disimpan di Museum Louvre.', civId:'civ-meso' },
+    { id:'ev-greece', year:'508 SM', title:'Lahirnya Demokrasi di Athena', era:'Klasik', region:'Eropa', summary:'Reformasi Cleisthenes memberi warga Athena hak suara langsung.', details:'Athena berkembang sebagai pusat filsafat, drama, dan politik melalui majelis Ekklesia.', figures:['Cleisthenes','Pericles','Socrates'], impact:'Menginspirasi teori demokrasi modern dan tradisi Olimpiade.', fact:'Berasal dari kata demos (rakyat) dan kratos (kekuasaan).', civId:'civ-greece' },
+    { id:'ev-han', year:'206 SM', title:'Dinasti Han & Jalur Sutra', era:'Klasik', region:'Asia & Nusantara', summary:'Dinasti Han membuka Jalur Sutra menghubungkan Tiongkok hingga Mediterania.', details:'Membangun birokrasi Konfusianisme dan menyaksikan penemuan kertas oleh Cai Lun.', figures:['Liu Bang','Kaisar Wu','Cai Lun'], impact:'Menghubungkan ekonomi, budaya, dan teknologi lintas Eurasia.', fact:'Etnis mayoritas Tiongkok disebut Suku Han merujuk pada dinasti ini.', civId:'civ-han' },
+    { id:'ev-rome', year:'27 SM', title:'Berdirinya Kekaisaran Romawi', era:'Klasik', region:'Eropa', summary:'Augustus menjadi kaisar pertama Roma dan membuka era Pax Romana.', details:'Membangun jalan batu, akuaduk, beton, dan menyempurnakan hukum sipil.', figures:['Julius Caesar','Augustus'], impact:'Mewariskan alfabet Latin, hukum Eropa, dan arsitektur kubah.', fact:'Sebagian jalan batu Romawi masih digunakan di Eropa modern.', civId:'civ-rome' },
+    { id:'ev-maya', year:'250 M', title:'Zaman Keemasan Peradaban Maya', era:'Klasik', region:'Amerika', summary:'Kota Maya berkembang dengan observatorium, piramida, dan hieroglif.', details:'Mengembangkan angka nol secara independen dan kalender astronomi presisi.', figures:['Pakal Agung'], impact:'Bukti puncak sains dan arsitektur Amerika pra-Kolumbus.', fact:'Tikal memiliki piramida setinggi 70 meter di tengah hutan hujan.', civId:'civ-maya' },
+    { id:'ev-sriwijaya', year:'671 M', title:'Kejayaan Maritim Sriwijaya', era:'Pertengahan', region:'Asia & Nusantara', summary:'Sriwijaya menguasai jalur perdagangan Selat Malaka dari Sumatra.', details:'Menjadi pusat niaga rempah dan pembelajaran agama Buddha bertaraf internasional.', figures:['Dapunta Hyang','Balaputradewa'], impact:'Menyatukan jalur maritim Nusantara dan bahasa Melayu Kuno.', fact:'Biksu I-Tsing menyarankan pelajar belajar Sanskerta di Sriwijaya.', civId:'civ-majapahit' },
+    { id:'ev-abbasid', year:'786 M', title:'Baitul Hikmah Baghdad', era:'Pertengahan', region:'Timur Tengah & Afrika', summary:'Pusat terjemahan dan riset ilmiah era Kekhalifahan Abbasiyah.', details:'Sarjana mengembangkan aljabar, kedokteran, optik, dan astronomi.', figures:['Al-Khawarizmi','Ibnu Sina'], impact:'Melahirkan konsep aljabar dan algoritma modern.', fact:'Buku Ibnu Sina dipakai di universitas Eropa hingga abad ke-17.', civId:'civ-abbasid' },
+    { id:'ev-borobudur', year:'825 M', title:'Pembangunan Candi Borobudur', era:'Pertengahan', region:'Asia & Nusantara', summary:'Dinasti Syailendra menyelesaikan monumen Buddha terbesar di dunia.', details:'Dibangun dari dua juta balok andesit tanpa perekat semen.', figures:['Samaratungga','Gunadharma'], impact:'Mahakarya arsitektur Asia Tenggara dan Warisan Dunia UNESCO.', fact:'Memiliki 2.672 panel relief dan 504 arca Buddha.', civId:'civ-majapahit' },
+    { id:'ev-majapahit', year:'1336 M', title:'Sumpah Palapa & Majapahit', era:'Pertengahan', region:'Asia & Nusantara', summary:'Mahapatih Gajah Mada menyatukan Nusantara di bawah Majapahit.', details:'Mencapai puncak kejayaan sastra, ekonomi, dan diplomasi era Hayam Wuruk.', figures:['Hayam Wuruk','Gajah Mada'], impact:'Warisan semboyan Bhinneka Tunggal Ika dari kitab Sutasoma.', fact:'Trowulan memiliki tata kanal air dan arsitektur bata merah maju.', civId:'civ-majapahit' },
+    { id:'ev-printing', year:'1440 M', title:'Mesin Cetak Gutenberg', era:'Renaisans', region:'Eropa', summary:'Johannes Gutenberg mempercepat penyebaran buku lewat huruf bergerak.', details:'Pengetahuan ilmiah dan sastra menjadi jauh lebih terjangkau.', figures:['Johannes Gutenberg'], impact:'Memicu lonjakan literasi Eropa dan mempercepat Renaisans.', fact:'Jutaan buku dicetak dalam 50 tahun pertama setelah Gutenberg.', civId:'civ-renaissance' },
+    { id:'ev-renaissance', year:'1500 M', title:'Puncak Renaisans Italia', era:'Renaisans', region:'Eropa', summary:'Kebangkitan seni, humanisme, dan sains di Florence serta Roma.', details:'Menggabungkan anatomi ilmiah, perspektif geometri, dan inspirasi klasik.', figures:['Leonardo da Vinci','Michelangelo','Galileo Galilei'], impact:'Transisi dari Abad Pertengahan menuju metode ilmiah modern.', fact:'Leonardo merancang sketsa helikopter berabad-abad sebelum zamannya.', civId:'civ-renaissance' },
+    { id:'ev-industrial', year:'1769 M', title:'Revolusi Industri Inggris', era:'Modern', region:'Eropa', summary:'Penyempurnaan mesin uap James Watt memicu mekanisasi pabrik.', details:'Kereta uap, kapal besi, dan tekstil mempercepat urbanisasi global.', figures:['James Watt','George Stephenson'], impact:'Mengubah struktur kota modern dan transportasi dunia.', fact:'Kereta penumpang Liverpool-Manchester dibuka pada tahun 1830.', civId:'civ-industrial' },
+    { id:'ev-us-indep', year:'1776 M', title:'Deklarasi Kemerdekaan AS', era:'Modern', region:'Amerika', summary:'Tiga belas koloni mendeklarasikan kemerdekaan dan kedaulatan rakyat.', details:'Terinspirasi gagasan Abad Pencerahan dan hak asasi manusia.', figures:['George Washington','Thomas Jefferson'], impact:'Mendorong penyebaran konstitusionalisme dan republik.', fact:'Turut menjadi inspirasi menjelang Revolusi Prancis 1789.', civId:'civ-maya' },
+    { id:'ev-indonesia', year:'1945 M', title:'Proklamasi Kemerdekaan Indonesia', era:'Kontemporer', region:'Asia & Nusantara', summary:'Soekarno dan Hatta membacakan Proklamasi pada 17 Agustus 1945.', details:'Menjadi simbol penting dekolonisasi dan kebangkitan Asia-Afrika.', figures:['Soekarno','Mohammad Hatta'], impact:'Menginspirasi Konferensi Asia-Afrika 1955 di Bandung.', fact:'Naskah diketik Sayuti Melik dari tulisan tangan Soekarno.', civId:'civ-majapahit' },
+    { id:'ev-un', year:'1945 M', title:'Berdirinya PBB', era:'Kontemporer', region:'Amerika', summary:'51 negara menandatangani Piagam PBB pasca Perang Dunia II.', details:'Melahirkan WHO, UNESCO, UNICEF, dan Deklarasi Universal HAM 1948.', figures:['Eleanor Roosevelt'], impact:'Forum diplomasi utama perdamaian dan kemanusiaan global.', fact:'Indonesia menjadi anggota ke-60 pada tahun 1950.', civId:'civ-maya' },
+    { id:'ev-moon', year:'1969 M', title:'Apollo 11 Mendarat di Bulan', era:'Kontemporer', region:'Amerika', summary:'Neil Armstrong dan Buzz Aldrin berjalan di Bulan pada 20 Juli 1969.', details:'Puncak Perlombaan Antariksa abad ke-20 dan rekayasa navigasi.', figures:['Neil Armstrong','Buzz Aldrin'], impact:'Mendorong teknologi satelit dan komunikasi global.', fact:'Komputer Apollo kalah cepat dibanding ponsel pintar modern.', civId:'civ-maya' },
+    { id:'ev-web', year:'1991 M', title:'Peluncuran World Wide Web', era:'Kontemporer', region:'Eropa', summary:'Tim Berners-Lee merilis World Wide Web untuk publik dari CERN.', details:'HTML, HTTP, dan URL melahirkan ekosistem informasi dan ekonomi digital.', figures:['Tim Berners-Lee'], impact:'Membuka akses pengetahuan global bagi miliaran orang.', fact:'Situs web pertama di dunia masih diarsipkan di CERN.', civId:'civ-industrial' }
+  ],
+  CIVILIZATIONS: [
+    { id:'civ-egypt', name:'Mesir Kuno', region:'Timur Tengah & Afrika', coords:[31.23,30.04], period:'3100 SM - 30 SM', start:-3100, end:-30, duration:3070, legacy:'Piramida Giza, hieroglif, dan kalender 365 hari.', desc:'Peradaban stabil tiga milenium di Lembah Sungai Nil.', eventId:'ev-egypt' },
+    { id:'civ-meso', name:'Mesopotamia', region:'Timur Tengah & Afrika', coords:[44.42,32.54], period:'3500 SM - 539 SM', start:-3500, end:-539, duration:2961, legacy:'Tulisan paku, roda, basis 60, dan Kode Hammurabi.', desc:'Tempat lahirnya kota dan hukum tertulis di Tigris-Efrat.', eventId:'ev-mesopotamia' },
+    { id:'civ-greece', name:'Yunani Kuno', region:'Eropa', coords:[23.72,37.98], period:'800 SM - 146 SM', start:-800, end:-146, duration:654, legacy:'Demokrasi Athena, filsafat klasik, dan Olimpiade.', desc:'Negara-kota mandiri fondasi intelektual Barat.', eventId:'ev-greece' },
+    { id:'civ-rome', name:'Kekaisaran Romawi', region:'Eropa', coords:[12.49,41.90], period:'27 SM - 476 M', start:-27, end:476, duration:503, legacy:'Hukum sipil, jalan batu, akuaduk, dan bahasa Latin.', desc:'Menyatukan Mediterania melalui infrastruktur.', eventId:'ev-rome' },
+    { id:'civ-han', name:'Dinasti Han', region:'Asia & Nusantara', coords:[108.94,34.34], period:'202 SM - 220 M', start:-202, end:220, duration:422, legacy:'Jalur Sutra, kertas, dan kompas awal.', desc:'Zaman keemasan Tiongkok pembuka kontak dagang Eurasia.', eventId:'ev-han' },
+    { id:'civ-maya', name:'Peradaban Maya', region:'Amerika', coords:[-89.62,17.22], period:'250 M - 900 M', start:250, end:900, duration:650, legacy:'Angka nol, kalender astronomi, dan piramida.', desc:'Berkembang di Mesoamerika dengan observatorium mandiri.', eventId:'ev-maya' },
+    { id:'civ-abbasid', name:'Abbasiyah', region:'Timur Tengah & Afrika', coords:[44.36,33.31], period:'750 M - 1258 M', start:750, end:1258, duration:508, legacy:'Baitul Hikmah, aljabar, kedokteran, dan optik.', desc:'Baghdad menjadi pusat sains paling kosmopolitan abad pertengahan.', eventId:'ev-abbasid' },
+    { id:'civ-majapahit', name:'Majapahit & Nusantara', region:'Asia & Nusantara', coords:[112.40,-7.55], period:'1293 M - 1527 M', start:1293, end:1527, duration:234, legacy:'Jaringan maritim kepulauan dan Bhinneka Tunggal Ika.', desc:'Kerajaan terbesar di Asia Tenggara berpusat di Trowulan.', eventId:'ev-majapahit' },
+    { id:'civ-renaissance', name:'Renaisans Italia', region:'Eropa', coords:[11.25,43.77], period:'1400 M - 1600 M', start:1400, end:1600, duration:200, legacy:'Humanisme, seni perspektif, dan kebangkitan sains.', desc:'Jembatan budaya dari Abad Pertengahan menuju dunia modern.', eventId:'ev-renaissance' },
+    { id:'civ-industrial', name:'Revolusi Industri', region:'Eropa', coords:[-2.24,53.48], period:'1760 M - 1840 M', start:1760, end:1840, duration:80, legacy:'Mesin uap, pabrik tekstil, dan kereta api.', desc:'Transformasi teknologi di Inggris pengubah ekonomi global.', eventId:'ev-industrial' }
+  ],
+  FIGURES: [
+    { id:'fg-hammurabi', name:'Hammurabi', role:'Raja Babilonia', years:'1810 - 1750 SM', era:'Kuno', region:'Timur Tengah', legacy:'Penyusun salah satu kode hukum tertulis tertua.' },
+    { id:'fg-cleopatra', name:'Cleopatra VII', role:'Firaun Terakhir Mesir', years:'69 - 30 SM', era:'Klasik', region:'Afrika Utara', legacy:'Diplomat ulung penjaga Mesir di tengah ekspansi Romawi.' },
+    { id:'fg-alexander', name:'Alexander Agung', role:'Raja Makedonia', years:'356 - 323 SM', era:'Klasik', region:'Eropa / Asia', legacy:'Menyebarkan budaya Helenistik dari Yunani ke India.' },
+    { id:'fg-confucius', name:'Konfusius', role:'Filsuf & Pendidik', years:'551 - 479 SM', era:'Klasik', region:'Asia Timur', legacy:'Ajaran etikanya memengaruhi Asia Timur ribuan tahun.' },
+    { id:'fg-ibnsina', name:'Ibnu Sina', role:'Ilmuwan & Tabib', years:'980 - 1037 M', era:'Pertengahan', region:'Persia / Islam', legacy:'Penulis Al-Qanun fi al-Tibb, rujukan kedokteran Eropa.' },
+    { id:'fg-gajahmada', name:'Gajah Mada', role:'Mahapatih Majapahit', years:'1290 - 1364 M', era:'Pertengahan', region:'Nusantara', legacy:'Pengucap Sumpah Palapa pemersatu Nusantara.' },
+    { id:'fg-davinci', name:'Leonardo da Vinci', role:'Seniman & Polymath', years:'1452 - 1519 M', era:'Renaisans', region:'Italia', legacy:'Pelukis Mona Lisa sekaligus penemu visioner.' },
+    { id:'fg-newton', name:'Isaac Newton', role:'Fisikawan', years:'1643 - 1727 M', era:'Renaisans', region:'Inggris', legacy:'Merumuskan hukum gravitasi universal dan gerak.' },
+    { id:'fg-curie', name:'Marie Curie', role:'Fisikawan & Kimiawati', years:'1867 - 1934 M', era:'Modern', region:'Polandia / Prancis', legacy:'Peraih Nobel di dua bidang sains berbeda.' },
+    { id:'fg-einstein', name:'Albert Einstein', role:'Fisikawan Teoretis', years:'1879 - 1955 M', era:'Modern', region:'Jerman / AS', legacy:'Melahirkan teori relativitas ruang, waktu, dan energi.' },
+    { id:'fg-soekarno', name:'Soekarno', role:'Proklamator & Presiden RI ke-1', years:'1901 - 1970 M', era:'Kontemporer', region:'Indonesia', legacy:'Memimpin kemerdekaan RI dan Konferensi Asia-Afrika 1955.' },
+    { id:'fg-mandela', name:'Nelson Mandela', role:'Pemimpin & Aktivis', years:'1918 - 2013 M', era:'Kontemporer', region:'Afrika Selatan', legacy:'Menghapus apartheid dan simbol rekonsiliasi dunia.' }
+  ],
+  QUIZ: [
+    { q:'Prasasti batu dengan 282 aturan hukum kuno Babilonia disebut...', options:['Magna Carta','Kode Hammurabi','Kedukan Bukit','Batu Rosetta'], answer:1, difficulty:'Mudah', explain:'Disusun sekitar 1750 SM oleh Raja Hammurabi.' },
+    { q:'Pusat riset era Kekhalifahan Abbasiyah di Baghdad bernama...', options:['Aleksandria','Akademi Plato','Baitul Hikmah','Bologna'], answer:2, difficulty:'Mudah', explain:'Tempat Al-Khawarizmi dan sarjana besar berkarya.' },
+    { q:'Kerajaan maritim Sumatra penguasa Selat Malaka adalah...', options:['Majapahit','Sriwijaya','Mataram Kuno','Kutai'], answer:1, difficulty:'Mudah', explain:'Pusat niaga dan studi Buddha bertaraf internasional.' },
+    { q:'Semboyan Bhinneka Tunggal Ika berasal dari kitab...', options:['Nagarakretagama','Pararaton','Sutasoma','Arjunawiwaha'], answer:2, difficulty:'Sedang', explain:'Karya Mpu Tantular pada masa Majapahit.' },
+    { q:'Penemu mesin cetak huruf bergerak abad ke-15 adalah...', options:['Galileo','Johannes Gutenberg','Leonardo da Vinci','James Watt'], answer:1, difficulty:'Mudah', explain:'Dikembangkan sekitar tahun 1440 di Jerman.' },
+    { q:'Peradaban Amerika kuno penemu angka nol independen adalah...', options:['Inca','Aztec','Maya','Olmec'], answer:2, difficulty:'Sedang', explain:'Terkenal dengan astronomi akurat dan kota Tikal.' },
+    { q:'Penyempurna mesin uap Revolusi Industri 1769 adalah...', options:['Isaac Newton','James Watt','Michael Faraday','Graham Bell'], answer:1, difficulty:'Sedang', explain:'Mesin uap berkondensor terpisah yang sangat efisien.' },
+    { q:'Peraih Nobel di dua bidang sains berbeda adalah...', options:['Albert Einstein','Marie Curie','Nikola Tesla','Rosalind Franklin'], answer:1, difficulty:'Sedang', explain:'Nobel Fisika (1903) dan Kimia (1911).' },
+    { q:'Tanggal pendaratan misi Apollo 11 di Bulan adalah...', options:['17 Agustus 1965','20 Juli 1969','12 April 1961','4 Oktober 1957'], answer:1, difficulty:'Sulit', explain:'Neil Armstrong & Buzz Aldrin mendarat 20 Juli 1969.' },
+    { q:'Pencipta World Wide Web (1991) di CERN adalah...', options:['Vint Cerf','Tim Berners-Lee','Alan Turing','Bill Gates'], answer:1, difficulty:'Sedang', explain:'Merancang HTML, HTTP, dan URL.' }
+  ]
+};
+
+</script>
+  <script>
+(function () {
+  const { SUPABASE_URL, SUPABASE_ANON_KEY, ERAS, REGIONS, EVENTS, CIVILIZATIONS, FIGURES, QUIZ } = window.CHRONO_DATA;
+  let sb = null, chartInst = null, mapReady = false;
+  const loadLocal = () => { try { return JSON.parse(localStorage.getItem('chronoatlas_bookmarks') || '[]'); } catch (e) { return []; } };
+  const state = { tab: 'linimasa', era: 'Semua', region: 'Semua', figEra: 'Semua', q: '', civId: 'civ-majapahit', chartMode: 'duration', bookmarks: loadLocal(), quizIdx: 0, quizScore: 0, quizAns: false, quizDone: false };
+  const saveLocal = () => { try { localStorage.setItem('chronoatlas_bookmarks', JSON.stringify(state.bookmarks)); } catch (e) {} updateBmUI(); };
+  const toast = (m) => { const t = document.getElementById('toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(window.__tt); window.__tt = setTimeout(() => t.classList.add('hidden'), 2200); };
+  const setBadge = (ok) => {
+    const b = document.getElementById('dbStatusBadge');
+    if (!b) return;
+    b.textContent = ok ? 'Supabase Aktif' : 'Mode Lokal';
+    b.style.backgroundColor = ok ? 'rgba(34,197,94,0.14)' : 'rgba(212,168,83,0.14)';
+    b.style.color = ok ? '#22c55e' : '#D4A853';
+  };
+  async function initSupabase() {
+    try {
+      if (!window.supabase) { setBadge(false); return; }
+      sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      const { data, error } = await sb.from('chronoatlas_bookmarks').select('item_id,item_type,title,subtitle').order('created_at', { ascending: false });
+      if (!error && Array.isArray(data)) {
+        setBadge(true);
+        state.bookmarks = data.map(r => ({ id: r.item_id, type: r.item_type, title: r.title, subtitle: r.subtitle || '' }));
+        saveLocal(); renderTimeline(); renderFigures(); await loadScores();
+      } else { setBadge(false); }
+    } catch (e) { setBadge(false); }
+  }
+  async function dbUpsert(item) { if (sb) try { await sb.from('chronoatlas_bookmarks').upsert({ item_id: item.id, item_type: item.type, title: item.title, subtitle: item.subtitle || '' }, { onConflict: 'item_id' }); } catch (e) {} }
+  async function dbDelete(id) { if (sb) try { await sb.from('chronoatlas_bookmarks').delete().eq('item_id', id); } catch (e) {} }
+  async function dbClear() { if (sb) try { await sb.from('chronoatlas_bookmarks').delete().neq('item_id', ''); } catch (e) {} }
+  async function saveScore(name, score, total, pct) {
+    if (!sb) return;
+    try {
+      await sb.from('chronoatlas_quiz_scores').insert({ player_name: (name || 'Penjelajah').trim().slice(0, 40) || 'Penjelajah', score, total_questions: total, percentage: pct });
+      toast('Skor tersimpan ke Supabase!'); await loadScores();
+    } catch (e) { toast('Gagal menyimpan skor'); }
+  }
+  async function loadScores() {
+    const el = document.getElementById('quizHistoryList');
+    if (!el) return;
+    if (!sb) { el.innerHTML = '<div class="py-3 text-center">Mode lokal aktif.</div>'; return; }
+    try {
+      const { data, error } = await sb.from('chronoatlas_quiz_scores').select('player_name,score,total_questions,percentage,created_at').order('created_at', { ascending: false }).limit(8);
+      if (error) throw error;
+      if (!data || !data.length) { el.innerHTML = '<div class="py-4 text-center">Belum ada riwayat skor. Jadilah yang pertama!</div>'; return; }
+      el.innerHTML = data.map((r, i) => '<div class="flex items-center justify-between px-3 py-2.5 rounded-xl border" style="border-color:var(--border-subtle)"><div class="flex items-center gap-2.5"><span class="w-6 h-6 rounded-full theme-accent-bg flex items-center justify-center font-bold text-[11px]">' + (i + 1) + '</span><div><div class="font-semibold" style="color:var(--text-primary)">' + r.player_name + '</div><div class="text-[10px] theme-muted">' + new Date(r.created_at).toLocaleString('id-ID') + '</div></div></div><div class="font-bold theme-accent">' + r.score + '/' + r.total_questions + ' (' + r.percentage + '%)</div></div>').join('');
+    } catch (e) { el.innerHTML = '<div class="py-3 text-center">Gagal memuat riwayat skor.</div>'; }
+  }
+  const isSaved = (id) => state.bookmarks.some(x => x.id === id);
+  function toggleBm(item) {
+    if (isSaved(item.id)) { state.bookmarks = state.bookmarks.filter(x => x.id !== item.id); dbDelete(item.id); toast('Dihapus dari arsip'); }
+    else { state.bookmarks.unshift(item); dbUpsert(item); toast('Disimpan ke arsip!'); }
+    saveLocal(); renderTimeline(); renderFigures();
+  }
+  function switchTab(t) {
+    state.tab = t;
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+    document.getElementById('tab-' + t).classList.remove('hidden');
+    document.querySelectorAll('.nav-btn').forEach(b => { const a = b.dataset.tab === t; b.classList.toggle('active-nav', a); b.classList.toggle('theme-muted', !a); });
+    document.querySelectorAll('.mobile-nav-btn').forEach(b => { const a = b.dataset.tab === t; b.classList.toggle('active-pill', a); b.classList.toggle('theme-card', !a); });
+    document.getElementById('mobileNav').classList.add('hidden');
+    if (t === 'peta' && !mapReady) initMap();
+    if (t === 'statistik') setTimeout(renderChart, 50);
+    if (t === 'kuis') renderQuiz();
+    if (window.lucide) lucide.createIcons();
+  }
+  function renderFilters() {
+    const eG = document.getElementById('eraFilterGroup');
+    eG.innerHTML = ERAS.map(e => '<button data-e="' + e + '" class="px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap ' + (state.era === e ? 'active-pill' : 'theme-card theme-muted hover:border-gold') + '">' + e + '</button>').join('');
+    eG.querySelectorAll('button').forEach(b => b.onclick = () => { state.era = b.dataset.e; renderFilters(); renderTimeline(); });
+    const rG = document.getElementById('regionFilterGroup');
+    rG.innerHTML = REGIONS.map(r => '<button data-r="' + r + '" class="px-3 py-1.5 rounded-full text-xs font-medium border whitespace-nowrap ' + (state.region === r ? 'active-pill' : 'theme-card theme-muted hover:border-gold') + '">' + r + '</button>').join('');
+    rG.querySelectorAll('button').forEach(b => b.onclick = () => { state.region = b.dataset.r; renderFilters(); renderTimeline(); });
+    const fG = document.getElementById('figureEraFilter');
+    fG.innerHTML = ERAS.map(e => '<button data-f="' + e + '" class="px-2.5 py-1 rounded-full text-xs font-medium border ' + (state.figEra === e ? 'active-pill' : 'theme-card theme-muted hover:border-gold') + '">' + e + '</button>').join('');
+    fG.querySelectorAll('button').forEach(b => b.onclick = () => { state.figEra = b.dataset.f; renderFilters(); renderFigures(); });
+  }
+  function renderTimeline() {
+    const g = document.getElementById('timelineGrid');
+    const list = EVENTS.filter(ev => (state.era === 'Semua' || ev.era === state.era) && (state.region === 'Semua' || ev.region === state.region) && (!state.q || ev.title.toLowerCase().includes(state.q) || ev.summary.toLowerCase().includes(state.q) || ev.year.toLowerCase().includes(state.q)));
+    document.getElementById('timelineResultCount').textContent = 'Menampilkan ' + list.length + ' peristiwa';
+    g.innerHTML = list.map(ev => '<article class="theme-card rounded-2xl p-5 flex flex-col justify-between hover:border-gold cursor-pointer ev-c" data-id="' + ev.id + '"><div><div class="flex justify-between mb-3"><span class="px-2.5 py-1 rounded-lg text-xs font-bold theme-accent-bg">' + ev.year + '</span><button class="bm-b p-1.5 rounded-lg border" style="border-color:var(--border-subtle)" data-id="' + ev.id + '"><i data-lucide="bookmark" class="w-4 h-4 ' + (isSaved(ev.id) ? 'fill-current theme-accent' : 'theme-muted') + '"></i></button></div><h3 class="font-serif text-lg font-bold mb-2">' + ev.title + '</h3><p class="text-sm theme-muted line-clamp-3">' + ev.summary + '</p></div><div class="mt-4 pt-3 border-t flex justify-between text-[11px]" style="border-color:var(--border-subtle)"><span class="theme-muted">' + ev.era + ' • ' + ev.region + '</span><span class="font-semibold theme-accent">Baca →</span></div></article>').join('');
+    g.querySelectorAll('.ev-c').forEach(c => c.onclick = (e) => { if (e.target.closest('.bm-b')) return; openModal(EVENTS.find(x => x.id === c.dataset.id)); });
+    g.querySelectorAll('.bm-b').forEach(b => b.onclick = (e) => { e.stopPropagation(); const ev = EVENTS.find(x => x.id === b.dataset.id); toggleBm({ id: ev.id, type: 'Peristiwa', title: ev.title, subtitle: ev.year }); });
+    if (window.lucide) lucide.createIcons();
+  }
+  function openModal(ev) {
+    const m = document.getElementById('detailModal');
+    document.getElementById('modalContent').innerHTML = '<div class="flex flex-wrap gap-2 mb-3"><span class="px-3 py-1 rounded-full text-xs font-bold theme-accent-bg">' + ev.year + '</span><span class="px-3 py-1 rounded-full text-xs border theme-muted" style="border-color:var(--border-subtle)">' + ev.era + ' • ' + ev.region + '</span></div><h2 class="font-serif text-2xl sm:text-3xl font-bold pr-8">' + ev.title + '</h2><p class="mt-4 text-sm sm:text-base leading-relaxed">' + ev.details + '</p><div class="mt-5 grid sm:grid-cols-2 gap-3"><div class="p-4 rounded-xl theme-accent-bg"><div class="text-xs font-bold uppercase mb-1">Dampak Global</div><p class="text-xs">' + ev.impact + '</p></div><div class="p-4 rounded-xl border" style="border-color:var(--border-subtle)"><div class="text-xs font-bold uppercase theme-accent mb-1">Fakta Menarik</div><p class="text-xs theme-muted">' + ev.fact + '</p></div></div><div class="mt-5 flex justify-end gap-2"><button id="mBm" class="px-4 py-2 rounded-xl text-xs font-semibold border" style="border-color:var(--border-subtle)">' + (isSaved(ev.id) ? 'Tersimpan' : 'Simpan Peristiwa') + '</button><button id="mMap" class="px-4 py-2 rounded-xl text-xs font-semibold active-pill">Lihat di Peta</button></div>';
+    m.classList.remove('hidden'); m.classList.add('flex');
+    document.getElementById('mBm').onclick = () => { toggleBm({ id: ev.id, type: 'Peristiwa', title: ev.title, subtitle: ev.year }); openModal(ev); };
+    document.getElementById('mMap').onclick = () => { m.classList.add('hidden'); m.classList.remove('flex'); state.civId = ev.civId; switchTab('peta'); renderCiv(); };
+    if (window.lucide) lucide.createIcons();
+  }
+  function renderFigures() {
+    const g = document.getElementById('figuresGrid');
+    const list = FIGURES.filter(f => (state.figEra === 'Semua' || f.era === state.figEra) && (!state.q || f.name.toLowerCase().includes(state.q) || f.role.toLowerCase().includes(state.q)));
+    g.innerHTML = list.map(f => '<article class="theme-card rounded-2xl p-5"><div class="flex justify-between mb-3"><div class="w-11 h-11 rounded-xl theme-accent-bg flex items-center justify-center font-serif font-bold text-lg">' + f.name[0] + '</div><button class="fb-b p-1.5 rounded-lg border" style="border-color:var(--border-subtle)" data-id="' + f.id + '"><i data-lucide="bookmark" class="w-3.5 h-3.5 ' + (isSaved(f.id) ? 'fill-current theme-accent' : 'theme-muted') + '"></i></button></div><h3 class="font-serif text-lg font-bold">' + f.name + '</h3><p class="text-xs font-medium theme-accent">' + f.role + '</p><p class="text-[11px] theme-muted">' + f.years + ' • ' + f.region + '</p><p class="text-sm theme-muted mt-2 line-clamp-2">' + f.legacy + '</p></article>').join('');
+    g.querySelectorAll('.fb-b').forEach(b => b.onclick = () => { const f = FIGURES.find(x => x.id === b.dataset.id); toggleBm({ id: f.id, type: 'Tokoh', title: f.name, subtitle: f.years }); });
+    if (window.lucide) lucide.createIcons();
+  }
+  function renderCiv() {
+    const c = CIVILIZATIONS.find(x => x.id === state.civId) || CIVILIZATIONS[0];
+    document.getElementById('civDetailCard').innerHTML = '<div><span class="px-2.5 py-1 rounded-full text-[11px] font-bold theme-accent-bg">' + c.region + '</span><h3 class="font-serif text-2xl font-bold mt-3">' + c.name + '</h3><p class="text-xs font-semibold theme-accent mt-1">' + c.period + '</p><p class="text-sm theme-muted mt-4 leading-relaxed">' + c.desc + '</p><div class="mt-5 p-4 rounded-xl theme-accent-bg"><div class="text-xs font-bold uppercase mb-1">Warisan Utama</div><p class="text-xs">' + c.legacy + '</p></div></div><button id="jEv" class="mt-6 w-full py-2.5 rounded-xl text-xs font-semibold active-pill">Buka Detail di Linimasa</button>';
+    document.getElementById('jEv').onclick = () => openModal(EVENTS.find(e => e.id === c.eventId));
+    const ch = document.getElementById('mapQuickChips');
+    ch.innerHTML = CIVILIZATIONS.map(x => '<button data-c="' + x.id + '" class="px-2.5 py-1 rounded-lg text-[11px] font-medium border ' + (x.id === state.civId ? 'active-pill' : 'theme-card theme-muted') + '">' + x.name + '</button>').join('');
+    ch.querySelectorAll('button').forEach(b => b.onclick = () => { state.civId = b.dataset.c; renderCiv(); });
+  }
+  async function initMap() {
+    renderCiv();
+    const box = document.getElementById('mapContainer');
+    const ld = document.getElementById('mapLoading');
+    try {
+      const world = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')).json();
+      const countries = topojson.feature(world, world.objects.countries);
+      ld.remove();
+      const svg = d3.select(box).append('svg').attr('viewBox', '0 0 920 460').attr('class', 'w-full h-full');
+      const proj = d3.geoNaturalEarth1().fitExtent([[12, 12], [908, 448]], countries);
+      svg.append('g').selectAll('path').data(countries.features).join('path').attr('d', d3.geoPath().projection(proj)).attr('fill', '#25303F').attr('stroke', '#D4A853').attr('stroke-opacity', 0.25).attr('stroke-width', 0.6);
+      const m = svg.append('g').selectAll('g').data(CIVILIZATIONS).join('g').attr('transform', d => { const p = proj(d.coords); return 'translate(' + p[0] + ',' + p[1] + ')'; }).style('cursor', 'pointer').on('click', (_, d) => { state.civId = d.id; renderCiv(); });
+      m.append('circle').attr('r', 10).attr('fill', '#D4A853').attr('opacity', 0.35).attr('class', 'map-pulse');
+      m.append('circle').attr('r', 5.5).attr('fill', '#D4A853').attr('stroke', '#0D1117').attr('stroke-width', 1.5);
+      mapReady = true;
+    } catch (e) { ld.textContent = 'Peta tidak dapat dimuat. Gunakan daftar peradaban di bawah.'; }
+  }
+  function renderChart() {
+    const ctx = document.getElementById('civChart');
+    if (!ctx || !window.Chart) return;
+    if (chartInst) chartInst.destroy();
+    const dark = document.documentElement.classList.contains('dark');
+    const tc = dark ? '#D1D5DB' : '#374151';
+    const gc = dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)';
+    const isDur = state.chartMode === 'duration';
+    document.getElementById('chartTitle').textContent = isDur ? 'Perkiraan Durasi Peradaban (Tahun)' : 'Rentang Tahun Peradaban';
+    chartInst = new Chart(ctx, { type: 'bar', data: { labels: CIVILIZATIONS.map(c => c.name), datasets: [{ data: isDur ? CIVILIZATIONS.map(c => c.duration) : CIVILIZATIONS.map(c => [c.start, c.end]), backgroundColor: 'rgba(212,168,83,0.78)', borderColor: '#D4A853', borderWidth: 1, borderRadius: 6 }] }, options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { ticks: { color: tc }, grid: { color: gc } }, y: { ticks: { color: tc }, grid: { display: false } } } } });
+  }
+  function renderQuiz() {
+    const box = document.getElementById('quizContainer');
+    if (state.quizDone) {
+      const pct = Math.round((state.quizScore / QUIZ.length) * 100);
+      if (pct >= 70 && typeof confetti === 'function') confetti({ particleCount: 80, spread: 70, colors: ['#D4A853', '#F6F1E7'] });
+      box.innerHTML = '<div class="text-center py-6"><h3 class="font-serif text-3xl font-bold">' + (pct >= 80 ? 'Ahli Sejarah!' : pct >= 60 ? 'Penjelajah Cerdas!' : 'Terus Belajar!') + '</h3><p class="text-sm theme-muted mt-2">Skor: <span class="font-bold theme-accent">' + state.quizScore + '/' + QUIZ.length + ' (' + pct + '%)</span></p><div class="mt-5 max-w-sm mx-auto flex gap-2"><input id="pName" type="text" placeholder="Namamu untuk leaderboard" class="flex-1 px-3 py-2 rounded-xl border text-xs bg-transparent" style="border-color:var(--border-subtle)" /><button id="sScore" class="px-4 py-2 rounded-xl text-xs font-semibold border border-gold theme-accent">Simpan Skor</button></div><button id="rQuiz" class="mt-6 px-6 py-2.5 rounded-xl font-semibold text-sm active-pill">Ulangi Kuis</button></div>';
+      document.getElementById('sScore').onclick = async (e) => { e.target.disabled = true; e.target.textContent = 'Menyimpan...'; await saveScore(document.getElementById('pName').value, state.quizScore, QUIZ.length, pct); e.target.textContent = 'Tersimpan'; };
+      document.getElementById('rQuiz').onclick = () => { state.quizIdx = 0; state.quizScore = 0; state.quizAns = false; state.quizDone = false; renderQuiz(); };
+      return;
+    }
+    const q = QUIZ[state.quizIdx];
+    box.innerHTML = '<div class="flex justify-between text-xs theme-muted mb-2"><span>Pertanyaan ' + (state.quizIdx + 1) + '/' + QUIZ.length + '</span><span class="px-2 py-0.5 rounded-full theme-accent-bg font-semibold">' + q.difficulty + ' • Skor: ' + state.quizScore + '</span></div><div class="w-full h-2 rounded-full bg-black/20 overflow-hidden mb-6"><div class="h-full bg-gold" style="width:' + ((state.quizIdx / QUIZ.length) * 100) + '%"></div></div><h3 class="font-serif text-xl sm:text-2xl font-bold mb-6">' + q.q + '</h3><div class="space-y-2.5">' + q.options.map((o, i) => '<button data-i="' + i + '" class="q-opt w-full text-left px-4 py-3.5 rounded-xl border text-sm font-medium hover:border-gold" style="border-color:var(--border-subtle)">' + String.fromCharCode(65 + i) + '. ' + o + '</button>').join('') + '</div><div id="qFb" class="hidden mt-5 p-4 rounded-xl border text-sm"></div><div class="mt-5 flex justify-end"><button id="qNext" class="hidden px-5 py-2.5 rounded-xl text-xs font-semibold active-pill">Lanjut →</button></div>';
+    box.querySelectorAll('.q-opt').forEach(b => b.onclick = () => {
+      if (state.quizAns) return;
+      state.quizAns = true;
+      const ok = Number(b.dataset.i) === q.answer;
+      if (ok) state.quizScore++;
+      box.querySelectorAll('.q-opt').forEach((x, i) => { x.disabled = true; if (i === q.answer) x.style.borderColor = '#22c55e'; else if (i === Number(b.dataset.i) && !ok) x.style.borderColor = '#ef4444'; });
+      const fb = document.getElementById('qFb'); fb.classList.remove('hidden'); fb.innerHTML = '<b>' + (ok ? 'Benar!' : 'Kurang tepat.') + '</b> <span class="text-xs theme-muted">' + q.explain + '</span>';
+      document.getElementById('qNext').classList.remove('hidden');
+    });
+    document.getElementById('qNext').onclick = () => { state.quizAns = false; if (state.quizIdx + 1 >= QUIZ.length) state.quizDone = true; else state.quizIdx++; renderQuiz(); };
+  }
+  function updateBmUI() {
+    document.getElementById('bookmarkCount').textContent = state.bookmarks.length;
+    const el = document.getElementById('drawerItems');
+    if (!state.bookmarks.length) { el.innerHTML = '<div class="text-center py-12 text-xs theme-muted">Belum ada arsip tersimpan.</div>'; return; }
+    el.innerHTML = state.bookmarks.map(b => '<div class="p-3.5 rounded-xl border flex justify-between items-center" style="border-color:var(--border-subtle)"><div><span class="text-[10px] font-bold uppercase theme-accent">' + b.type + '</span><div class="text-sm font-semibold">' + b.title + '</div><div class="text-[11px] theme-muted">' + b.subtitle + '</div></div><button class="rm-bm text-red-400 p-1.5" data-id="' + b.id + '"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>').join('');
+    el.querySelectorAll('.rm-bm').forEach(b => b.onclick = () => { state.bookmarks = state.bookmarks.filter(x => x.id !== b.dataset.id); dbDelete(b.dataset.id); saveLocal(); renderTimeline(); renderFigures(); });
+    if (window.lucide) lucide.createIcons();
+  }
+  document.querySelectorAll('.nav-btn,.mobile-nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  document.getElementById('logoBtn').onclick = () => { switchTab('linimasa'); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  document.getElementById('mobileMenuBtn').onclick = () => document.getElementById('mobileNav').classList.toggle('hidden');
+  document.getElementById('startQuizCta').onclick = () => { switchTab('kuis'); document.getElementById('tab-kuis').scrollIntoView({ behavior: 'smooth' }); };
+  document.getElementById('themeToggleBtn').onclick = () => { const d = !document.documentElement.classList.contains('dark'); document.documentElement.classList.toggle('dark', d); document.getElementById('themeIcon').setAttribute('data-lucide', d ? 'sun' : 'moon'); if (window.lucide) lucide.createIcons(); if (chartInst) renderChart(); };
+  document.getElementById('globalSearch').addEventListener('input', e => { state.q = e.target.value.trim().toLowerCase(); renderTimeline(); renderFigures(); });
+  document.getElementById('closeModalBtn').onclick = () => { const m = document.getElementById('detailModal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+  document.getElementById('chartModeDuration').onclick = (e) => { state.chartMode = 'duration'; e.target.className = 'px-3 py-1.5 rounded-md text-xs font-semibold active-pill'; document.getElementById('chartModeSpan').className = 'px-3 py-1.5 rounded-md text-xs font-semibold theme-muted'; renderChart(); };
+  document.getElementById('chartModeSpan').onclick = (e) => { state.chartMode = 'span'; e.target.className = 'px-3 py-1.5 rounded-md text-xs font-semibold active-pill'; document.getElementById('chartModeDuration').className = 'px-3 py-1.5 rounded-md text-xs font-semibold theme-muted'; renderChart(); };
+  document.getElementById('bookmarkDrawerBtn').onclick = () => { updateBmUI(); const d = document.getElementById('bookmarkDrawer'); d.classList.remove('hidden'); d.classList.add('flex'); };
+  ['closeDrawerBtn', 'closeDrawerFooterBtn'].forEach(id => document.getElementById(id).onclick = () => { const d = document.getElementById('bookmarkDrawer'); d.classList.add('hidden'); d.classList.remove('flex'); });
+  document.getElementById('clearBookmarksBtn').onclick = () => { state.bookmarks = []; dbClear(); saveLocal(); renderTimeline(); renderFigures(); toast('Arsip dihapus'); };
+  renderFilters(); renderTimeline(); renderFigures(); updateBmUI(); if (window.lucide) lucide.createIcons(); initSupabase();
+})();
+
+</script>
 </body>
 </html>
