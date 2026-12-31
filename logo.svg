@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ChronoAtlas Logo">
+  <rect width="64" height="64" rx="14" fill="#0F1115"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Outer compass ring -->
+  <circle cx="32" cy="32" r="22" fill="none" stroke="#D4AF37" stroke-width="1.8"/>
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2 3"/>
+  <!-- Globe meridians & parallels -->
+  <ellipse cx="32" cy="32" rx="10" ry="18" fill="none" stroke="#D4AF37" stroke-opacity="0.55" stroke-width="1"/>
+  <path d="M14 32h36M17 23h30M17 41h30" stroke="#D4AF37" stroke-opacity="0.45" stroke-width="1" fill="none"/>
+  <!-- Cardinal ticks -->
+  <path d="M32 6v5M32 53v5M6 32h5M53 32h5" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Compass needle (North gold, South soft ivory-gold) -->
+  <polygon points="32,14 36.2,32 32,29 27.8,32" fill="#D4AF37"/>
+  <polygon points="32,50 36.2,32 32,35 27.8,32" fill="#E8C97A" fill-opacity="0.65"/>
+  <circle cx="32" cy="32" r="2.8" fill="#0F1115" stroke="#D4AF37" stroke-width="1.6"/>
+</svg>
